@@ -14,7 +14,7 @@ function ls
     if test (count $argv) -eq 1 -a -f "$argv[1]"
         command cat $argv
     else
-        command ls $argv
+        command ls --color $argv
     end
 end
 
