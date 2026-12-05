@@ -10,17 +10,29 @@ alias c="clear"
 alias cl="clear && ls"
 alias l="ls"
 
-function ls
+function ls --wraps=eza
     if test (count $argv) -eq 1 -a -f "$argv[1]"
-        command cat $argv
+        if type -q bat
+            command bat $argv
+        else
+            command cat $argv
+        end
+    else if type -q eza
+        command eza --icons=auto $argv
     else
         command ls --color $argv
     end
 end
 
-function cat
+function cat --wraps=bat
     if test (count $argv) -eq 1 -a -d "$argv[1]"
-        command ls $argv
+        if type -q eza
+            command eza --icons=auto $argv
+        else
+            command ls $argv
+        end
+    else if type -q bat
+        command bat $argv
     else
         command cat $argv
     end

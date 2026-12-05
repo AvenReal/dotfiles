@@ -388,7 +388,7 @@ def parse_cli_args(
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    prog = os.path.basename(sys.argv[0]) or "link_config_files.py"
+    prog = os.path.basename(sys.argv[0]) or "link_config_files.sh"
     raw_argv = sys.argv[1:] if argv is None else argv
     try:
         parsed = parse_cli_args(raw_argv, prog)

@@ -12,6 +12,7 @@ A modular dotfiles management repository with automated package installation, sy
   - [`install.sh`](#installsh)
   - [`add_config_files.sh`](#add_config_filessh)
   - [`remove_config_files.sh`](#remove_config_filessh)
+  - [`link_config_files.sh`](#link_config_filessh)
 - [Workflow Examples](#workflow-examples)
 
 ---
@@ -156,6 +157,42 @@ Performs the opposite of `add_config_files.sh`: removes the symbolic link from t
 
 ---
 
+### `link_config_files.sh`
+
+Creates symbolic links from target system locations to configuration files or folders stored in the dotfiles repository, deleting any existing file, folder, or conflicting symlink at the destination after confirmation.
+
+- Destination path is determined from the folder's `.dotfile` (`path: `) or `.dotfiles_map`, defaulting to `~/.config/` (or `$XDG_CONFIG_HOME`, or `~/` for home dotfiles).
+- Accepts bare names (e.g., `kitty`, `.cargo`), repository paths, or target paths.
+- If a file, folder, or different symlink already exists at the destination, asks for confirmation before deleting unless `-y` is provided.
+
+#### Usage
+
+```bash
+./link_config_files.sh [-y] <file-or-folder>
+```
+
+#### Options
+
+| Option   | Shorthand | Description                                                               |
+| -------- | --------- | ------------------------------------------------------------------------- |
+| `--yes`  | `-y`      | Delete existing files or folders at destination without prompting.        |
+| `--help` | `-h`      | Display usage information and examples.                                   |
+
+#### Examples
+
+```bash
+# Symlink ~/.config/kitty -> ./kitty
+./link_config_files.sh kitty
+
+# Symlink ~/.cargo -> ./.cargo
+./link_config_files.sh .cargo
+
+# Replace existing ~/.config/hypr without asking for confirmation
+./link_config_files.sh -y hypr
+```
+
+---
+
 ## Workflow Examples
 
 ### 1. Adding a new tool to dotfiles
@@ -168,14 +205,21 @@ Performs the opposite of `add_config_files.sh`: removes the symbolic link from t
 # e.g., set desktop-environment: or custom install command
 ```
 
-### 2. Exporting/Removing a tool from dotfiles
+### 2. Linking a tool from dotfiles
+
+```bash
+# Symlink ~/.config/helix -> ./helix (prompts before deleting any existing target)
+./link_config_files.sh helix
+```
+
+### 3. Exporting/Removing a tool from dotfiles
 
 ```bash
 # Move ./helix back to ~/.config/helix and remove symlink
 ./remove_config_files.sh helix
 ```
 
-### 3. Deploying on a new machine
+### 4. Deploying on a new machine
 
 ```bash
 # Clone the repository
