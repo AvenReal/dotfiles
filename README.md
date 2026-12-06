@@ -45,7 +45,7 @@ desktop-environment:
 
 ### `install.sh`
 
-Automates the installation of packages and moves/deploys the corresponding configuration folders to their target destinations using `remove_config_files.sh`.
+Automates the installation of packages and links the corresponding configuration folders to their target destinations using `link_config_files.sh` (keeping the folders inside the dotfiles repository).
 
 #### Usage
 
@@ -60,7 +60,7 @@ Automates the installation of packages and moves/deploys the corresponding confi
 | `--desktop-environment <name>` | `-d`      | **Mandatory** | Target desktop environment (e.g. `gnome`, `kde`, `hyprland`). Filters configurations based on their `.dotfile`. |
 | `--package-manager <name>`     | `-p`      | **Mandatory** | Package manager to use (`nix`, `dnf`, `pacman`, `apt`, `brew`, `zypper`).                                       |
 | `--yes`                        | `-y`      | Optional      | Overwrite existing files/folders at target destinations without prompting for confirmation.                     |
-| `--dry-run`                    | `-n`      | Optional      | Preview the package installation and file movements without making any changes.                                 |
+| `--dry-run`                    | `-n`      | Optional      | Preview the package installation and symlink actions without making any changes.                                |
 | `--help`                       | `-h`      | Optional      | Display usage information and examples.                                                                         |
 
 #### Supported Package Managers & Generated Commands
@@ -77,7 +77,7 @@ _(If `install: ` is defined in `.dotfile`, that custom command is run instead.)_
 #### Examples
 
 ```bash
-# Preview what would be installed and moved (no changes made)
+# Preview what would be installed and linked (no changes made)
 ./install.sh -d gnome -p nix --dry-run
 
 # Install packages with DNF on KDE, auto-overwriting existing configs

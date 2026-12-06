@@ -7,8 +7,8 @@ DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 show_help() {
     echo "Usage: $(basename "$0") --desktop-environment <de> --package-manager <pm> [options]"
     echo ""
-    echo "Installs required packages and deploys/moves configuration folders to their"
-    echo "target locations using remove_config_files.sh based on per-folder .dotfile specifications."
+    echo "Installs required packages and links configuration folders to their"
+    echo "target locations using link_config_files.sh based on per-folder .dotfile specifications."
     echo ""
     echo "Mandatory options:"
     echo "  -d, --desktop-environment <name>   Desktop environment (e.g. gnome, kde, hyprland, etc.)"
@@ -16,7 +16,7 @@ show_help() {
     echo ""
     echo "Other options:"
     echo "  -y, --yes                          Automatically overwrite existing files/folders without prompting."
-    echo "  -n, --dry-run                      Preview actions without installing packages or moving files."
+    echo "  -n, --dry-run                      Preview actions without installing packages or linking files."
     echo "  -h, --help                         Show this help message."
     echo ""
     echo "Examples:"
@@ -191,6 +191,17 @@ if [ ${#config_folders[@]} -eq 0 ]; then
     exit 0
 fi
 
+if [ "$DRY_RUN" = false ]; then
+    if [ ! -f "$DOTFILES_DIR/link_config_files.sh" ]; then
+        echo "Error: Required helper script '$DOTFILES_DIR/link_config_files.sh' not found." >&2
+        exit 1
+    fi
+    if ! command -v python3 >/dev/null 2>&1; then
+        echo "Error: 'python3' is required to run '$DOTFILES_DIR/link_config_files.sh' but was not found in PATH." >&2
+        exit 1
+    fi
+fi
+
 echo "Starting dotfiles installation..."
 echo "Desktop Environment: $DESKTOP_ENVIRONMENT"
 echo "Package Manager:     $PACKAGE_MANAGER"
@@ -261,22 +272,26 @@ for folder in "${config_folders[@]}"; do
         fi
     fi
 
-    # Move config folder using remove_config_files.sh
-    echo "Moving config folder '$folder' via remove_config_files.sh..."
-    remove_args=()
+    # Link config folder using link_config_files.sh
+    echo "Linking config folder '$folder' via link_config_files.sh..."
+    link_args=()
     if [ "$ASSUME_YES" = true ]; then
-        remove_args+=("-y")
+        link_args+=("-y")
     fi
-    remove_args+=("$folder")
+    link_args+=("$folder")
 
     if [ "$DRY_RUN" = true ]; then
-        echo "[DRY-RUN] Executing: $DOTFILES_DIR/remove_config_files.sh ${remove_args[*]}"
+        echo "[DRY-RUN] Executing: $DOTFILES_DIR/link_config_files.sh ${link_args[*]}"
     else
-        bash "$DOTFILES_DIR/remove_config_files.sh" "${remove_args[@]}"
+        if [ -x "$DOTFILES_DIR/link_config_files.sh" ]; then
+            "$DOTFILES_DIR/link_config_files.sh" "${link_args[@]}"
+        else
+            python3 "$DOTFILES_DIR/link_config_files.sh" "${link_args[@]}"
+        fi
     fi
 
     echo "Completed processing '$folder'."
     echo ""
 done
 
-echo "All eligible configurations installed and deployed successfully."
+echo "All eligible configurations installed and linked successfully."
