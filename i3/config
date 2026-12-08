@@ -97,7 +97,7 @@ client.background       $nord0
 # 4. Keybindings - Applications & Audio Controls
 # ------------------------------------------------------------------------------
 # Start a terminal
-bindsym $mod+Return exec i3-sensible-terminal
+bindsym $mod+Return exec kitty # i3-sensible-terminal
 
 # Start web browser
 bindsym $mod+Shift+B exec firefox
