@@ -1,0 +1,307 @@
+/* ============================================================================
+ * Waybar Stylesheet
+ * Theme: Tokyo-Nord Sunset (matched to hyprland.lua, kitty.conf, colors.fish)
+ * ============================================================================ */
+
+/* Polar Night */
+@define-color polar-shadow #1b2029;
+@define-color polar-deep   #242933;
+@define-color nord0        #2e3440;
+@define-color nord1        #3b4252;
+@define-color nord2        #434c5e;
+@define-color nord3        #4c566a;
+
+/* Snow Storm */
+@define-color nord4        #d8dee9;
+@define-color nord5        #e5e9f0;
+@define-color nord6        #eceff4;
+
+/* Frost */
+@define-color nord7        #8fbcbb;
+@define-color nord8        #88c0d0;
+@define-color nord9        #81a1c1;
+@define-color nord10       #5e81ac;
+
+/* Aurora */
+@define-color nord11       #bf616a;
+@define-color nord12       #d08770;
+@define-color nord13       #ebcb8b;
+@define-color nord14       #a3be8c;
+@define-color nord15       #b48ead;
+
+/* Surfaces */
+@define-color bar-surface  rgba(46, 52, 64, 0.86);
+@define-color pill-surface rgba(59, 66, 82, 0.85);
+@define-color pill-hover   rgba(67, 76, 94, 0.95);
+@define-color border-muted rgba(76, 86, 106, 0.55);
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Adwaita Sans", "MesloLGS Nerd Font Propo", "MesloLGS Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: transparent;
+    color: @nord4;
+}
+
+/* Floating translucent Polar Night islands (rounding = 10 matches Hyprland) */
+.modules-left,
+.modules-center,
+.modules-right {
+    background-color: @bar-surface;
+    border: 1px solid @border-muted;
+    border-radius: 10px;
+    padding: 3px 5px;
+    box-shadow: 0 2px 8px rgba(27, 32, 41, 0.45);
+}
+
+/* Tooltips */
+tooltip {
+    background-color: rgba(36, 41, 51, 0.96);
+    border: 1px solid @nord3;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @nord4;
+    padding: 6px 8px;
+}
+
+/* Shared Module Pill Geometry */
+#custom-launcher,
+#submap,
+#window,
+#clock,
+#mpris,
+#tray,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#custom-power {
+    padding: 3px 10px;
+    margin: 0 2px;
+    border-radius: 7px;
+    color: @nord4;
+    background-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#custom-launcher:hover,
+#clock:hover,
+#mpris:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#backlight:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover {
+    background-color: @pill-hover;
+    color: @nord6;
+}
+
+/* ----------------------------------------------------------------------------
+ * Launcher
+ * ---------------------------------------------------------------------------- */
+#custom-launcher {
+    color: @nord8;
+    font-size: 15px;
+    padding: 3px 11px 3px 9px;
+    background-color: @pill-surface;
+}
+
+#custom-launcher:hover {
+    background-color: @nord8;
+    color: @nord0;
+}
+
+/* ----------------------------------------------------------------------------
+ * Workspaces (Nord Sunset active gradient matching hyprland.lua active_border)
+ * ---------------------------------------------------------------------------- */
+#workspaces {
+    margin: 0 2px;
+    padding: 0 2px;
+    background-color: rgba(59, 66, 82, 0.45);
+    border-radius: 7px;
+}
+
+#workspaces button {
+    padding: 2px 8px;
+    margin: 2px;
+    border-radius: 6px;
+    color: @nord4;
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.empty {
+    color: @nord3;
+}
+
+#workspaces button:hover {
+    background-color: @nord2;
+    color: @nord6;
+}
+
+#workspaces button.active {
+    background: linear-gradient(135deg, @nord11 0%, @nord12 55%, @nord13 100%);
+    color: @nord0;
+    font-weight: 700;
+    min-width: 24px;
+}
+
+#workspaces button.urgent {
+    background-color: @nord11;
+    color: @nord6;
+}
+
+/* ----------------------------------------------------------------------------
+ * Submap & Active Window
+ * ---------------------------------------------------------------------------- */
+#submap {
+    background-color: @nord13;
+    color: @nord0;
+    font-weight: 700;
+}
+
+#window {
+    color: @nord4;
+    font-weight: 500;
+}
+
+window#waybar.empty #window {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+
+/* ----------------------------------------------------------------------------
+ * Center: Clock & Media (MPRIS)
+ * ---------------------------------------------------------------------------- */
+#clock {
+    color: @nord6;
+    font-weight: 700;
+}
+
+#mpris {
+    color: @nord15;
+    background-color: rgba(59, 66, 82, 0.55);
+}
+
+#mpris.paused {
+    color: @nord9;
+    background-color: transparent;
+}
+
+/* ----------------------------------------------------------------------------
+ * Right: Tray, Hardware Drawer, Audio, Network, Bluetooth, Battery, Power
+ * ---------------------------------------------------------------------------- */
+#tray {
+    padding: 3px 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: @nord11;
+    border-radius: 6px;
+}
+
+#cpu {
+    color: @nord8;
+}
+
+#memory {
+    color: @nord9;
+}
+
+#temperature {
+    color: @nord13;
+}
+
+#temperature.critical {
+    background-color: @nord11;
+    color: @nord6;
+}
+
+#backlight {
+    color: @nord13;
+}
+
+#pulseaudio {
+    color: @nord7;
+}
+
+#pulseaudio.muted {
+    color: @nord11;
+}
+
+#network {
+    color: @nord9;
+}
+
+#network.disconnected {
+    color: @nord11;
+}
+
+#bluetooth {
+    color: @nord8;
+}
+
+#bluetooth.connected {
+    color: @nord14;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @nord3;
+}
+
+#battery {
+    color: @nord4;
+}
+
+#battery.good {
+    color: @nord14;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @nord14;
+}
+
+#battery.warning:not(.charging) {
+    color: @nord13;
+}
+
+#battery.critical:not(.charging) {
+    background-color: @nord11;
+    color: @nord6;
+}
+
+/* Power Button */
+#custom-power {
+    color: @nord11;
+    background-color: @pill-surface;
+    font-size: 14px;
+    padding: 3px 10px;
+}
+
+#custom-power:hover {
+    background-color: @nord11;
+    color: @nord6;
+}
