@@ -1,7 +1,7 @@
 # Auto sart hyprland on start
 if status is-login
-    if test -z "$WAYLAND_DISPLAY" && test "$XDG_VTNR" = "1"
-        exec Hyprland
+    if test -z "$WAYLAND_DISPLAY"
+        exec start-hyprland
     end
 end
 
