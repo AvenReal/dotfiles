@@ -1,3 +1,10 @@
+# Auto sart hyprland on start
+if status is-login
+    if test -z "$WAYLAND_DISPLAY" && test "$XDG_VTNR" = "1"
+        exec Hyprland
+    end
+end
+
 # Load wallpaper-coherent color palette (Nord Theme)
 if test -f (status dirname)/conf.d/colors.fish
     source (status dirname)/conf.d/colors.fish
