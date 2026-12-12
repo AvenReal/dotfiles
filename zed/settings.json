@@ -7,6 +7,9 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "edit_predictions": {
+    "button": false
+  },
   "diagnostics": {
     "include_warnings": true
   },
@@ -39,7 +42,7 @@
   },
   "terminal": {
     "cursor_shape": "bar",
-    "starts_open": true,
+    "starts_open": false,
     "dock": "right"
   },
   "agent_servers": {
@@ -76,7 +79,9 @@
     "dock": "left",
   },
   "agent": {
+    "button": false,
     "threads_sidebar": {
+      "position": "right",
       "default_width": 300.0,
     },
     "dock": "right",
